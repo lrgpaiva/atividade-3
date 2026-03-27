@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Painel Interativo</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 40px;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+        h1 {
+            font-size: 2.2em;
+            color: #2c3e50;
+        }
+        .espaco-bloco {
+            margin-top: 30px;
+            margin-bottom: 10px;
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        button, select, input {
+            padding: 8px 12px;
+            margin-right: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        #btn-reset {
+            background-color: #e74c3c;
+        }
+        #btn-reset:hover {
+            background-color: #c0392b;
+        }
+        p {
+            margin: 10px 0;
+        }
+        ul, ol {
+            margin-top: 10px;
+            margin-left: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🚀 Meu Painel Interativo</h1>
+
+    <div class="espaco-bloco">
+        <button id="btn-incrementar">➕ Adicionar Ponto</button>
+        <button id="btn-decrementar">➖ Remover Ponto</button>
+        <p><strong>Pontuação atual:</strong> <span id="contador">0</span></p>
+    </div>
+
+    <div class="espaco-bloco">
+        <input type="text" id="input-texto" placeholder="Escreva um recado aqui..." style="width: 250px;">
+        <p id="contador-caracteres" style="color: gray; font-size: 0.9em;">0 letras digitadas</p>
+        <div id="container-paragrafos"></div>
+    </div>
+
+    <div class="espaco-bloco">
+        <span>Qual formato de lista você prefere? </span>
+        <select id="tipo-lista">
+            <option value="ul">Lista com Bolinhas</option>
+            <option value="ol">Lista Numerada</option>
+        </select>
+        <button id="btn-add-lista">Criar Nova Lista</button>
+        <div id="container-listas"></div>
+    </div>
+
+    <div class="espaco-bloco">
+        <button id="btn-reset">🗑️ Apagar Tudo e Recomeçar</button>
+    </div>
+
+    <script>
+        // --- 1. Lógica do Contador ---
+        let valorContador = 0;
+        const btnIncrementar = document.getElementById('btn-incrementar');
+        const btnDecrementar = document.getElementById('btn-decrementar');
+        const displayContador = document.getElementById('contador');
+
+        btnIncrementar.addEventListener('click', () => {
+            valorContador++;
+            displayContador.textContent = valorContador;
+        });
+
+        btnDecrementar.addEventListener('click', () => {
+            if (valorContador > 0) {
+                valorContador--;
+                displayContador.textContent = valorContador;
+            } else {
+                alert('Atenção: A pontuação não pode ser menor que zero!');
+            }
+        });
+
+        // --- 2 e 3. Lógica do Texto Dinâmico e Caracteres ---
+        const inputTexto = document.getElementById('input-texto');
+        const contadorCaracteres = document.getElementById('contador-caracteres');
+        const containerParagrafos = document.getElementById('container-paragrafos');
+
+        inputTexto.addEventListener('input', (e) => {
+            const textoSemEspacos = e.target.value.replace(/\s/g, '');
+            contadorCaracteres.textContent = `${textoSemEspacos.length} letras digitadas`;
+        });
+
+        inputTexto.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && e.target.value.trim() !== '') {
+                const novoParagrafo = document.createElement('p');
+                novoParagrafo.textContent = "📝 " + e.target.value;
+                containerParagrafos.appendChild(novoParagrafo);
+                
+                e.target.value = '';
+                contadorCaracteres.textContent = '0 letras digitadas';
+            }
+        });
+
+        // --- 4. Lógica de Adicionar Nova Lista ---
+        const selectTipoLista = document.getElementById('tipo-lista');
+        const btnAddLista = document.getElementById('btn-add-lista');
+        const containerListas = document.getElementById('container-listas');
+
+        btnAddLista.addEventListener('click', () => {
+            const tipo = selectTipoLista.value;
+            const novaLista = document.createElement(tipo);
+            
+            for(let i = 1; i <= 3; i++) {
+                const item = document.createElement('li');
+                item.textContent = `Tarefa número ${i}`;
+                novaLista.appendChild(item);
+            }
+            
+            containerListas.appendChild(novaLista);
+        });
+
+        // --- 5. Lógica de Reset ---
+        const btnReset = document.getElementById('btn-reset');
+
+        btnReset.addEventListener('click', () => {
+            valorContador = 0;
+            displayContador.textContent = valorContador;
+            
+            inputTexto.value = '';
+            contadorCaracteres.textContent = '0 letras digitadas';
+            
+            containerParagrafos.innerHTML = '';
+            containerListas.innerHTML = '';
+        });
+    </script>
+</body>
+</html>
